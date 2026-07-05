@@ -1,0 +1,72 @@
+# ===================================
+# Face Detection & Recognition Configuration
+# ===================================
+# Device: "cuda" for GPU (GTX 1650 Ti), "cpu" for CPU-only
+# Adjust thresholds based on your use case:
+#   - Lower confidence_threshold → more detections (incl. false positives)
+#   - Higher similarity_threshold → stricter identity matching
+
+device: "cuda"
+
+# --- Face Detection (YOLOv8n-face) ---
+detection:
+  model_path: "models/yolov8n-face.pt"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  input_size: 640
+  # Max faces to detect per frame (0 = unlimited)
+  max_detections: 20
+
+# --- Face Recognition (FaceNet InceptionResnetV1) ---
+recognition:
+  # Pretrained weights: "vggface2" or "casia-webface"
+  pretrained: "vggface2"
+  embedding_dim: 512
+  # Cosine similarity threshold for identity matching
+  # Higher = stricter (0.65-0.75 recommended for FaceNet)
+  similarity_threshold: 0.65
+  # Input size for FaceNet
+  input_size: 160
+
+# --- Real-Time Pipeline ---
+pipeline:
+  # Camera source: 0 = default webcam, or path to video file, or RTSP URL
+  camera_source: 0
+  # Run recognition every N frames (higher = faster but less responsive)
+  frame_skip: 3
+  # Show FPS overlay
+  display_fps: true
+  # Display window dimensions (0 = auto from camera)
+  display_width: 0
+  display_height: 0
+  # Max frames in capture queue (1-3 recommended)
+  max_queue_size: 2
+
+# --- Face Tracker ---
+tracker:
+  # Max frames a face can disappear before deregistering
+  max_disappeared: 30
+  # Max distance (pixels) to associate detections across frames
+  max_distance: 75
+
+# --- Face Database ---
+database:
+  # Path to save/load the face embeddings database
+  path: "data/face_db.pkl"
+  # Directory containing known face images for registration
+  known_faces_dir: "data/known_faces"
+  # Number of embeddings to store per person (from different images)
+  embeddings_per_person: 10
+
+# --- Preprocessing ---
+preprocessing:
+  # Margin around detected face (fraction of face size)
+  face_margin: 0.2
+  # Minimum face size in pixels (skip smaller faces)
+  min_face_size: 30
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  # Save logs to file (empty string = console only)
+  log_file: ""
