@@ -10,7 +10,7 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
     ]
 
 setup(
-    name="facereco",
+    name="recoreco",
     version="2.0.0",
     description="Ultra-Lightweight Real-Time Facial Detection & Recognition (ONNX)",
     author="Antigravity",
@@ -18,10 +18,10 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "facereco-realtime=scripts.run_realtime:main",
-            "facereco-register=scripts.register_faces:main",
-            "facereco-video=scripts.run_video:main",
-            "facereco-download=scripts.download_models:main",
+            "recoreco-realtime=scripts.run_realtime:main",
+            "recoreco-register=scripts.register_faces:main",
+            "recoreco-video=scripts.run_video:main",
+            "recoreco-download=scripts.download_models:main",
         ]
     },
     python_requires=">=3.8",

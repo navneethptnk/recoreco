@@ -16,7 +16,7 @@ A lightning-fast, ultra-lightweight real-time facial detection and recognition s
 1. Clone this repository:
    ```bash
    git clone <your-repo-url>
-   cd facereco
+   cd recoreco
    ```
 
 2. Create a virtual environment and install dependencies:
@@ -32,7 +32,7 @@ A lightning-fast, ultra-lightweight real-time facial detection and recognition s
 
 3. Download the pre-trained ONNX models:
    ```bash
-   facereco-download
+   recoreco-download
    ```
    *(This script automatically fetches the required ONNX weights and places them in the `models/` directory).*
 
@@ -41,7 +41,7 @@ A lightning-fast, ultra-lightweight real-time facial detection and recognition s
 ### 1. Real-Time Camera (Detection & Recognition)
 To start the real-time webcam feed with bounding boxes and face identification:
 ```bash
-facereco-realtime
+recoreco-realtime
 ```
 
 * **Keyboard Controls during runtime:**
@@ -52,7 +52,7 @@ facereco-realtime
 Want to register a bunch of known faces at once? Place their images (e.g., `elon_musk.jpg`, `jane_doe.png`) in a folder, then run:
 
 ```bash
-facereco-register --img-dir path/to/your/images
+recoreco-register --img-dir path/to/your/images
 ```
 *The script will automatically detect the largest face in each image, extract its embedding, and save it to `data/face_db.pkl`.*
 
